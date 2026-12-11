@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🍅 Pomodocise · Manage</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍅</text></svg>">
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; background: radial-gradient(circle at 50% 0%, #3a2a2a, #1b1616 70%) fixed; color: #f4f1ec; }
+body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 14px; }
+main { max-width: 1060px; margin: 0 auto; padding: 24px 20px 60px; }
+h1 { font-size: 22px; margin: 0 0 4px; }
+h2 { font-size: 16px; margin: 0 0 10px; letter-spacing: .02em; }
+a { color: #ffd166; }
+.sub { opacity: .65; font-size: 13px; margin-bottom: 18px; }
+nav { display: flex; gap: 6px; margin-bottom: 16px; }
+nav button.on { background: #e5382b; font-weight: 600; }
+section { background: rgba(28,24,24,.86); border-radius: 16px; padding: 16px; margin-bottom: 16px; box-shadow: 0 6px 18px rgba(0,0,0,.35); }
+button { font: inherit; font-size: 13px; color: inherit; background: rgba(255,255,255,.12); border: 0; border-radius: 9px; padding: 6px 11px; cursor: pointer; }
+button:hover { background: rgba(255,255,255,.2); }
+button:disabled { opacity: .35; cursor: default; }
+button.main { background: #e5382b; font-weight: 600; }
+button.good { background: #2f9e5f; font-weight: 600; }
+button.danger:hover { background: #b8322a; }
+input, select { background: rgba(255,255,255,.1); color: inherit; border: 1px solid rgba(255,255,255,.2); border-radius: 7px; padding: 4px 6px; font: inherit; font-size: 13px; color-scheme: dark; }
+select option { color: #111; }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; opacity: .6; font-weight: 600; padding: 4px; }
+td { padding: 4px; border-top: 1px solid rgba(255,255,255,.07); vertical-align: middle; }
+td input[type=text] { width: 100%; }
+td input[type=number] { width: 64px; }
+td.icon input { width: 42px; text-align: center; font-size: 16px; }
+td.name input { min-width: 150px; }
+td.tip input { min-width: 220px; }
+td.c { text-align: center; }
+tr.off td:not(.keep) { opacity: .45; }
+tr.dirty { background: rgba(255,209,102,.08); }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.note { font-size: 12px; opacity: .6; margin-top: 8px; line-height: 1.45; }
+.toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #2f9e5f; padding: 8px 14px; border-radius: 10px; font-weight: 600; box-shadow: 0 6px 18px rgba(0,0,0,.4); }
+.toast.err { background: #b8322a; }
+code { background: rgba(255,255,255,.1); padding: 1px 5px; border-radius: 5px; font-size: 12px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+.scroll { overflow-x: auto; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>🍅 Pomodocise · Manage</h1>
+  <div class="sub">Changes here show up in the timer tab right away. <a href="/">← Back to the timer</a></div>
+  <nav>
+    <button data-tab="exercises" class="on">Exercises</button>
+    <button data-tab="history">History</button>
+    <button data-tab="data">Export &amp; backups</button>
+  </nav>
+
+  <section id="tab-exercises">
+    <h2>Exercises</h2>
+    <div class="note" style="margin:-4px 0 10px">Each break picks one of the enabled exercises. The first target is a random amount between min and max; after you've logged a few, it adapts to your recent average. "Needs gear" ones are skipped when "I have my gear" is off in the timer settings. A time trial is a fixed task (like rowing 500 m) where you log how long it took, and faster is better.</div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>On</th><th>Icon</th><th>Name</th><th>Unit</th><th>Min</th><th>Max</th><th>Unit word</th><th title="Needs equipment">Gear</th><th title="Time trial: log a time, faster is better">Trial</th><th>Tip</th><th></th></tr></thead>
+        <tbody id="ex-body"></tbody>
+      </table>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button id="ex-add" class="good">＋ Add exercise</button>
+      <button id="ex-defaults" title="Add back any starter exercise you deleted">Restore starter exercises</button>
+    </div>
+  </section>
+
+  <section id="tab-history" hidden>
+    <h2>History</h2>
+    <div class="row" style="margin-bottom:10px">
+      <label>From <input id="h-from" type="date"></label>
+      <label>to <input id="h-to" type="date"></label>
+      <button id="h-load">Show</button>
+      <span id="h-count" class="note" style="margin:0"></span>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>When</th><th>Exercise</th><th>Target</th><th>Did</th><th></th></tr></thead>
+        <tbody id="h-body"></tbody>
+      </table>
+    </div>
+    <div class="note">Fix a typo by changing the number and pressing Save. Empty "Did" = still to log. Time trials use m:ss.</div>
+  </section>
+
+  <section id="tab-data" hidden>
+    <div class="grid2">
+      <div>
+        <h2>Export</h2>
+        <div class="row">
+          <a href="/api/export.json" download><button>⬇ Everything (JSON)</button></a>
+          <a href="/api/export/entries.csv" download><button>⬇ Exercises (CSV)</button></a>
+          <a href="/api/export/focus.csv" download><button>⬇ Focus sessions (CSV)</button></a>
+        </div>
+        <div class="note">The JSON file holds your settings, exercises and full history, and can be imported back. The CSV files open in Numbers, Excel or Google Sheets.</div>
+
+        <h2 style="margin-top:18px">Import</h2>
+        <div class="row">
+          <input id="imp-file" type="file" accept=".json,application/json">
+          <select id="imp-mode"><option value="merge">Merge with my data</option><option value="replace">Replace my history</option></select>
+          <button id="imp-go" class="main" disabled>Import</button>
+        </div>
+        <div class="note">Takes a Pomodocise JSON export, or your data from the old single-file version (see the README: "Bring your data from the proof of concept"). Merge keeps what's here and adds what's new; nothing is counted twice. A backup is made before every import.</div>
+      </div>
+      <div>
+        <h2>Backups</h2>
+        <div class="row"><button id="bk-now" class="good">Back up now</button></div>
+        <div class="note" id="bk-where"></div>
+        <table style="margin-top:8px"><tbody id="bk-body"></tbody></table>
+        <div class="note">A backup is made automatically once a day while the app runs; the newest 14 are kept. To restore one: stop the app (Ctrl+C), copy the backup over <code>data/pomodocise.db</code>, and start it again.</div>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="manage.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "pomodocise",
+  "version": "1.0.0",
+  "description": "A local Pomodoro timer that gets you moving: every break proposes an exercise, you log what you did, and it adapts to you.",
+  "private": true,
+  "type": "module",
+  "main": "server.js",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "dev": "node --disable-warning=ExperimentalWarning --watch server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test test/*.test.js"
+  },
+  "license": "MIT"
+}

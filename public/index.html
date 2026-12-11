@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🍅 Pomodocise</title>
+<link id="fav" rel="icon" href="data:,">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app" data-phase="idle" data-mood="idle">
+
+  <div id="tomato">
+    <svg viewBox="0 0 200 200" width="170" height="170" aria-hidden="true">
+      <defs>
+        <radialGradient id="g" cx="35%" cy="30%" r="80%">
+          <stop offset="0" stop-color="#ff8a7a"/>
+          <stop offset=".55" stop-color="#e5382b"/>
+          <stop offset="1" stop-color="#a91f17"/>
+        </radialGradient>
+      </defs>
+      <circle class="track" cx="100" cy="100" r="94"/>
+      <circle class="ring" id="ring" cx="100" cy="100" r="94" transform="rotate(-90 100 100)"/>
+      <g class="bodywrap">
+        <ellipse cx="100" cy="114" rx="68" ry="60" fill="url(#g)"/>
+        <ellipse cx="76" cy="90" rx="14" ry="8" fill="#fff" opacity=".28" transform="rotate(-25 76 90)"/>
+        <path d="M100 62 C92 42 70 40 58 50 C74 52 86 58 100 66 C114 58 126 52 142 50 C130 40 108 42 100 62Z" fill="#3f9b3a"/>
+        <path d="M100 66 C96 58 92 52 84 50 C90 56 94 62 100 66Z M100 66 C104 58 108 52 116 50 C110 56 106 62 100 66Z" fill="#2f7d2c"/>
+        <rect x="96" y="44" width="8" height="16" rx="3" fill="#5a3b1c"/>
+
+        <circle class="cheek" cx="64" cy="124" r="8" fill="#ff9a9a" opacity=".55"/>
+        <circle class="cheek" cx="136" cy="124" r="8" fill="#ff9a9a" opacity=".55"/>
+
+        <g class="eyes-open">
+          <circle cx="78" cy="108" r="6.5" fill="#2a1410"/><circle cx="122" cy="108" r="6.5" fill="#2a1410"/>
+          <circle cx="80" cy="106" r="2" fill="#fff"/><circle cx="124" cy="106" r="2" fill="#fff"/>
+        </g>
+        <g class="eyes-closed" fill="none" stroke="#2a1410" stroke-width="4" stroke-linecap="round">
+          <path d="M70 110 q8 7 16 0"/><path d="M114 110 q8 7 16 0"/>
+        </g>
+        <g class="eyes-happy" fill="none" stroke="#2a1410" stroke-width="4.5" stroke-linecap="round">
+          <path d="M70 112 q8 -9 16 0"/><path d="M114 112 q8 -9 16 0"/>
+        </g>
+        <g class="brows" stroke="#2a1410" stroke-width="4.5" stroke-linecap="round">
+          <line x1="66" y1="94" x2="90" y2="100"/><line x1="134" y1="94" x2="110" y2="100"/>
+        </g>
+
+        <path class="m-smile" d="M86 128 Q100 140 114 128" fill="none" stroke="#2a1410" stroke-width="4" stroke-linecap="round"/>
+        <path class="m-flat" d="M90 132 H110" fill="none" stroke="#2a1410" stroke-width="4" stroke-linecap="round"/>
+        <g class="m-big">
+          <path d="M80 124 Q100 156 120 124 Z" fill="#3a0f0c"/>
+          <path d="M90 140 Q100 134 110 140 Q100 148 90 140Z" fill="#ff7b7b"/>
+        </g>
+        <g class="zzz" fill="#fff" font-family="system-ui, sans-serif" font-weight="700">
+          <text x="140" y="70" font-size="20">z</text><text x="154" y="52" font-size="26">Z</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <div id="panel">
+    <div id="status">Loading…</div>
+    <div id="time">25:00</div>
+    <div id="cycle"></div>
+
+    <div id="challenge" hidden>
+      <div class="c-label" id="c-label">Break challenge</div>
+      <div class="c-main"><span id="c-icon"></span><span id="c-text"></span></div>
+      <div id="c-tip"></div>
+      <div id="c-basis"></div>
+      <div class="c-log">
+        <span>I did</span>
+        <input id="c-actual" type="text" inputmode="numeric" autocomplete="off" aria-label="What did you do? (a number, or m:ss for time trials)">
+        <span id="c-unit"></span>
+        <button id="c-done" class="good" title="Log it (0 = didn't do it)">✓ Log</button>
+      </div>
+      <div class="c-actions">
+        <button id="c-hold" hidden></button>
+        <button id="c-swap" title="Give me a different one">↻ Another</button>
+        <button id="c-more" hidden title="Time left? Do one more">＋ One more</button>
+      </div>
+    </div>
+
+    <div id="controls">
+      <button id="primary" class="main">▶ Start</button>
+      <button id="stop" title="Stop and reset">■ Stop</button>
+      <button id="jbtn" title="Journal & summary">📊</button>
+      <button id="gear" title="Settings">⚙</button>
+    </div>
+    <div id="stats"></div>
+
+    <section id="journal" hidden>
+      <div class="j-tabs">
+        <button data-range="today" class="on">Today</button>
+        <button data-range="week">7 days</button>
+        <button data-range="month">30 days</button>
+      </div>
+      <div id="j-pending"></div>
+      <div id="j-summary"></div>
+      <button id="j-copy">Copy summary</button>
+      <div class="links"><a id="j-manage" href="manage.html" target="pomodocise-manage">History, exercises &amp; backups →</a></div>
+    </section>
+
+    <form id="settings" hidden autocomplete="off">
+      <label>Focus <input id="s-focus" type="number" min="1" max="180" step="1"> min</label>
+      <label>Break <input id="s-break" type="number" min="1" max="60" step="1"> min</label>
+      <label>Long break <input id="s-long" type="number" min="1" max="90" step="1"> min</label>
+      <label>every <input id="s-every" type="number" min="0" max="12" step="1"> pomodoros</label>
+      <fieldset>
+        <legend>Start</legend>
+        <label class="row"><input type="radio" name="mode" value="now"> Right away</label>
+        <label class="row"><input type="radio" name="mode" value="at"> Once, at <input id="s-time" type="time"></label>
+        <label class="row"><input type="radio" name="mode" value="daily"> Every work day</label>
+        <div class="sub" id="s-daily">
+          <div class="days" id="s-days"></div>
+          <label><span>from</span> <input id="s-dstart" class="short" type="time"></label>
+          <label><span>to</span> <input id="s-dend" class="short" type="time"></label>
+        </div>
+      </fieldset>
+      <label class="row"><input id="s-auto" type="checkbox"> Auto-start next focus after a break</label>
+      <label class="row"><input id="s-sound" type="checkbox"> Play sounds</label>
+      <label class="row">Style
+        <select id="s-style"><option value="silly">Silly &amp; intense</option><option value="gentle">Gentle chime</option></select>
+        <button id="s-preview" type="button" title="Hear the break and back-to-work sounds">▶ Preview</button>
+      </label>
+      <label class="row"><input id="s-equip" type="checkbox"> I have my gear (exercises marked "needs gear")</label>
+      <button id="s-go" class="main" type="submit">Save &amp; start</button>
+      <div class="links"><a href="manage.html" target="pomodocise-manage">Edit exercises, export &amp; backups →</a></div>
+      <div class="hint">Space pauses / resumes. Keep this tab open (pin it!): the countdown shows in the tab title. If you close it, the timer picks up where it was when you come back.</div>
+    </form>
+  </div>
+  <div id="banner" hidden></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
