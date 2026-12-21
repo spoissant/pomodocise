@@ -559,7 +559,9 @@ function render() {
 
   const app = $('#app');
   app.dataset.phase = s.phase;
-  app.dataset.mood = s.paused ? 'paused' : s.phase;
+  // on a break with the challenge still unlogged, the tomato is nervous until you log it
+  const unlogged = s.phase === 'break' && !!s.entry && s.entry.actual === null;
+  app.dataset.mood = s.paused ? 'paused' : unlogged ? 'nervous' : s.phase;
 
   $('#time').textContent = fmt(left);
   updateIcon(left, running, s.phase === 'waiting');

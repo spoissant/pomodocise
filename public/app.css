@@ -13,17 +13,26 @@ body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; co
 [data-phase="idle"] .ring, [data-phase="waiting"] .ring { stroke-dashoffset: 590.6 !important; }
 
 /* faces: everything hidden, each mood opts in */
-.eyes-open, .eyes-closed, .eyes-happy, .brows, .m-smile, .m-flat, .m-big, .zzz, .cheek { display: none; }
+.eyes-open, .eyes-closed, .eyes-happy, .eyes-nervous, .brows, .brows-worried, .m-smile, .m-flat, .m-big, .m-wobbly, .sweat, .zzz, .cheek { display: none; }
 [data-mood="idle"] .eyes-open, [data-mood="idle"] .m-smile, [data-mood="idle"] .cheek { display: inline; }
 [data-mood="waiting"] .eyes-closed, [data-mood="waiting"] .m-flat { display: inline; }
 [data-mood="focus"] .eyes-open, [data-mood="focus"] .brows, [data-mood="focus"] .m-flat { display: inline; }
 [data-mood="paused"] .eyes-closed, [data-mood="paused"] .m-flat, [data-mood="paused"] .zzz { display: inline; }
 [data-mood="break"] .eyes-happy, [data-mood="break"] .m-big, [data-mood="break"] .cheek { display: inline; }
+/* break started but the exercise isn't logged yet: the tomato is worried until you log it */
+[data-mood="nervous"] .eyes-nervous, [data-mood="nervous"] .brows-worried, [data-mood="nervous"] .m-wobbly, [data-mood="nervous"] .sweat { display: inline; }
 
 .bodywrap { transform-origin: 100px 130px; transform-box: view-box; }
 [data-mood="focus"] .bodywrap { animation: breathe 4s ease-in-out infinite; }
 [data-mood="break"] .bodywrap { animation: hop .7s ease-in-out infinite; }
 [data-mood="paused"] .bodywrap { animation: sway 3s ease-in-out infinite; }
+[data-mood="nervous"] .bodywrap { animation: tremble .16s linear infinite; }
+[data-mood="nervous"] .pupils { animation: dart 1.6s ease-in-out infinite; }
+[data-mood="nervous"] .sweat { animation: drip 1.8s ease-in infinite; }
+@keyframes tremble { 0%,100% { transform: translate(0,0) rotate(0); } 25% { transform: translate(-1.2px,.6px) rotate(-.8deg); } 50% { transform: translate(1px,-.6px) rotate(.6deg); } 75% { transform: translate(-.6px,-.8px) rotate(-.4deg); } }
+@keyframes dart { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-3px); } 55% { transform: translateX(3px); } 80% { transform: translateX(-1px); } }
+@keyframes drip { 0% { opacity: 0; transform: translateY(-4px); } 25% { opacity: 1; } 100% { opacity: 0; transform: translateY(22px); } }
+@media (prefers-reduced-motion: reduce) { [data-mood="nervous"] .bodywrap, [data-mood="nervous"] .pupils { animation: none; } }
 @keyframes breathe { 50% { transform: scale(1.025); } }
 @keyframes hop { 0%,100% { transform: translateY(0) scale(1.02,.97); } 50% { transform: translateY(-9px) scale(.98,1.03); } }
 @keyframes sway { 50% { transform: rotate(3deg); } }
