@@ -501,9 +501,10 @@ function drawIcon(label, frac, mood) {
   if (mood === 'paused') { g.addColorStop(0, '#c9a9a4'); g.addColorStop(1, '#6e504c'); }
   else { g.addColorStop(0, '#ff8a7a'); g.addColorStop(.55, '#e5382b'); g.addColorStop(1, '#a91f17'); }
   x.fillStyle = g; x.beginPath(); x.ellipse(mid, mid + 6, 44, 39, 0, 0, Math.PI * 2); x.fill();
-  x.fillStyle = mood === 'paused' ? '#6f8a6d' : '#3f9b3a';           // leaves
-  x.beginPath(); x.moveTo(mid, 34); x.bezierCurveTo(58, 16, 40, 16, 32, 26); x.bezierCurveTo(46, 26, 56, 32, mid, 38);
-  x.bezierCurveTo(72, 32, 82, 26, 96, 26); x.bezierCurveTo(88, 16, 70, 16, mid, 34); x.fill();
+  // star-shaped green calyx + stub
+  x.fillStyle = x.strokeStyle = mood === 'paused' ? '#6f8a6d' : '#46a83f';
+  x.fill(new Path2D('M64 26 C50 20 34 24 24 38 C36 36 44 36 50 38 C46 43 44 48 44 54 C52 50 57 46 60 42 L64 54 L68 42 C71 46 76 50 84 54 C84 48 82 43 78 38 C84 36 92 36 104 38 C94 24 78 20 64 26Z'));
+  x.lineWidth = 8; x.beginPath(); x.moveTo(64, 32); x.quadraticCurveTo(63, 22, 69, 15); x.stroke();
   // minutes left
   if (label) {
     x.font = `800 ${label.length > 2 ? 44 : 58}px system-ui, -apple-system, "Segoe UI", sans-serif`;
