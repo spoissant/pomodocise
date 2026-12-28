@@ -174,7 +174,7 @@ function newChallenge() {
 
 function recordFocus(at) {
   focusLog.push(at);
-  enqueue('POST', '/focus', { ts: at, minutes: settings.focusMin });
+  enqueue('POST', '/focus', { ts: at, minutes: Math.round(s.total / 60000) });
   s.cycle++;
 }
 
@@ -580,6 +580,7 @@ function render() {
   else if (s.phase === 'waiting') primary.textContent = '▶ Start now';
   else primary.textContent = s.paused ? '▶ Resume' : '⏸ Pause';
   const idleish = s.phase === 'idle' || s.phase === 'waiting';
+  $('#s-go').textContent = running ? 'Save' : 'Save & start';
   $('#stop').textContent = idleish ? '💪 Break' : '■ Stop';
   $('#stop').title = idleish ? 'Start with a break and a physical challenge'
     : settings.startMode === 'daily' ? 'Done for today: stop, and start again at the next work-day session' : 'Stop and reset';
@@ -758,13 +759,18 @@ for (const d of [1, 2, 3, 4, 5, 6, 0]) {
 }
 const syncModeUi = () => { $('#s-daily').hidden = form.querySelector('input[name=mode]:checked')?.value !== 'daily'; };
 form.querySelectorAll('input[name=mode]').forEach((r) => r.addEventListener('change', syncModeUi));
+// disabled as well as hidden, so an out-of-range number you can't see never blocks Save
+const syncLongUi = () => { const off = !$('#s-longon').checked; $('#s-longbox').hidden = off; $('#s-long').disabled = $('#s-every').disabled = off; };
+$('#s-longon').addEventListener('change', syncLongUi);
 const clamp = (v, lo, hi, d) => { v = Math.round(Number(v)); return Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d; };
 
 function fillForm() {
   $('#s-focus').value = settings.focusMin;
   $('#s-break').value = settings.breakMin;
   $('#s-long').value = settings.longBreakMin;
-  $('#s-every').value = settings.longEvery;
+  $('#s-every').value = settings.longEvery || 4;
+  $('#s-longon').checked = settings.longEvery > 0;
+  syncLongUi();
   $('#s-time').value = settings.startTime;
   $('#s-dstart').value = settings.startTime;
   $('#s-dend').value = settings.endTime;
@@ -785,7 +791,7 @@ form.addEventListener('submit', (e) => {
     focusMin: clamp($('#s-focus').value, 1, 180, 25),
     breakMin: clamp($('#s-break').value, 1, 60, 5),
     longBreakMin: clamp($('#s-long').value, 1, 90, 15),
-    longEvery: clamp($('#s-every').value, 0, 12, 4),
+    longEvery: $('#s-longon').checked ? clamp($('#s-every').value, 1, 12, 4) : 0,
     startMode: mode,
     startTime: (mode === 'daily' ? $('#s-dstart').value : $('#s-time').value) || settings.startTime,
     endTime: $('#s-dend').value || settings.endTime,
@@ -798,7 +804,8 @@ form.addEventListener('submit', (e) => {
   if (settings.endTime <= settings.startTime) settings.endTime = '23:59';
   enqueue('PUT', '/settings', settings, 'settings');
   form.hidden = true;
-  startPerSettings();
+  // a running or paused timer is left alone: new durations apply from the next focus or break
+  if (s.phase !== 'focus' && s.phase !== 'break') startPerSettings();
   render();
 });
 
