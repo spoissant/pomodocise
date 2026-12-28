@@ -26,7 +26,7 @@ Then open **http://localhost:4747** and pin the tab. Stop the server with Ctrl+C
 - **Data lives in SQLite** (`data/pomodocise.db`), not in the browser. Clearing the browser loses nothing.
 - **The timer survives a reload or a closed tab.** Come back and it picks up where it was. If a focus
   session ended while the tab was closed, it still counts and your break starts when you return.
-- **Long break** every 4th pomodoro (both numbers are in ⚙ Settings). The dots under the clock show where you are.
+- **Long break** every 4th pomodoro (both numbers are in ⚙ Settings, or turn long breaks off there). The dots under the clock show where you are.
 - **Repeating daily schedule**: ⚙ → Start → "Every work day", pick the days and hours. Outside those hours
   the tomato waits and starts by itself at the next session. In this mode ■ Stop means "done for today".
 - **Your own exercise list**: add, edit, disable or delete exercises on the Manage page

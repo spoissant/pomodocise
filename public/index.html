@@ -115,8 +115,11 @@
     <form id="settings" hidden autocomplete="off">
       <label>Focus <input id="s-focus" type="number" min="1" max="180" step="1"> min</label>
       <label>Break <input id="s-break" type="number" min="1" max="60" step="1"> min</label>
-      <label>Long break <input id="s-long" type="number" min="1" max="90" step="1"> min</label>
-      <label>every <input id="s-every" type="number" min="0" max="12" step="1"> pomodoros</label>
+      <label class="row"><input id="s-longon" type="checkbox"> Long breaks</label>
+      <div class="sub" id="s-longbox">
+        <label>Long break <input id="s-long" type="number" min="1" max="90" step="1"> min</label>
+        <label>every <input id="s-every" type="number" min="1" max="12" step="1"> pomodoros</label>
+      </div>
       <fieldset>
         <legend>Start</legend>
         <label class="row"><input type="radio" name="mode" value="now"> Right away</label>
